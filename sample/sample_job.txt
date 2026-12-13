@@ -1,0 +1,16 @@
+Product Data Scientist, Growth (fictional demo posting) - Example Streaming Co., Mountain View, CA
+
+About the role: Our Growth team uses data to help millions of people discover and keep enjoying our streaming service. You will partner with product managers and engineers to design experiments, define metrics and shape the roadmap.
+
+Minimum qualifications:
+- Master's degree in a quantitative field or equivalent practical experience
+- 2+ years of experience in product analytics or data science
+- Strong SQL and Python (or R)
+- Experience designing and analyzing A/B tests
+
+Preferred qualifications:
+- Experience with causal inference beyond A/B tests (e.g., uplift modeling, diff-in-diff)
+- Experience with recommendation systems or personalization
+- Experience defining product metrics and guardrails
+- Ability to communicate clearly with non-technical partners
+- Experience in media or streaming

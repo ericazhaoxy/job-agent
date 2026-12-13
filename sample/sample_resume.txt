@@ -1,0 +1,27 @@
+ALEX RIVERA (fictional demo profile)
+alex.rivera@example.com | github.com/example-alex | Bay Area, CA
+
+EXPERIENCE
+Product Analyst, ShopLane (e-commerce startup), 2023-2025
+- Designed and analyzed 20+ A/B tests on checkout and search, including a free-shipping banner test that raised conversion by 3.1%
+- Built SQL and dbt models in BigQuery for weekly retention and funnel dashboards used by 4 product teams
+- Defined the North Star metric (weekly purchasing customers) with PMs and set up guardrail metrics for refunds and latency
+
+Data Science Intern, CityBike (bike-share), Summer 2022
+- Forecasted station demand with gradient boosting in Python, reducing empty-station hours by 12% in a pilot
+- Presented rebalancing recommendations to operations leadership
+
+PROJECTS
+Churn Uplift Model (personal project)
+- Trained a T-learner uplift model on a public telecom dataset to target retention offers; Qini coefficient 0.21 vs 0.08 for a response model
+Podcast Recommender (course project)
+- Built a two-tower recommender in PyTorch on 1.2M listening events; recall@20 of 0.34
+Survey Text Explorer (hackathon)
+- Clustered 8,000 open-ended survey answers with sentence embeddings and built a Streamlit app for PMs
+
+EDUCATION
+M.S. Statistics, State University, 2023
+B.A. Economics, State University, 2021
+
+SKILLS
+Python, SQL, R, BigQuery, dbt, Looker, PyTorch, scikit-learn, experimentation, causal inference

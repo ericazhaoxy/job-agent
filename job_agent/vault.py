@@ -19,7 +19,12 @@ from pydantic import BaseModel, Field
 from . import llm
 
 VAULT_PATH = Path(__file__).resolve().parent.parent / "data" / "vault.json"
+SAMPLE_PATH = Path(__file__).resolve().parent.parent / "sample" / "sample_vault.json"
 MAX_README_CHARS = 6_000
+
+# When set (e.g. to Streamlit's session_state on a public deployment), data is
+# kept per visitor in memory instead of in a file shared by everyone.
+STORE = None
 MAX_REPOS = 20
 
 
@@ -89,11 +94,30 @@ def build(sources: list[dict]) -> dict:
 
 
 def save(data: dict) -> None:
+    if STORE is not None:
+        STORE["vault_data"] = data
+        return
     VAULT_PATH.parent.mkdir(parents=True, exist_ok=True)
     VAULT_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2))
 
 
 def load() -> dict | None:
+    if STORE is not None:
+        return STORE.get("vault_data")
     if VAULT_PATH.exists():
         return json.loads(VAULT_PATH.read_text())
     return None
+
+
+def delete() -> None:
+    if STORE is not None:
+        STORE.pop("vault_data", None)
+    else:
+        VAULT_PATH.unlink(missing_ok=True)
+
+
+def load_sample() -> dict:
+    """A fictional demo profile, so anyone can try the app without their own files."""
+    data = json.loads(SAMPLE_PATH.read_text())
+    save(data)
+    return data

@@ -14,17 +14,24 @@ import pandas as pd
 
 TRACKER_PATH = Path(__file__).resolve().parent.parent / "data" / "applications.csv"
 STATUSES = ["Ready To Apply", "Applied", "Interview", "Offer", "Rejected"]
+STORE = None  # see vault.STORE
+
 COLUMNS = ["date_added", "date_applied", "company", "title", "url", "fit_score", "status",
            "projects_shown", "story_angles", "approved_bullets", "notes"]
 
 
 def load() -> pd.DataFrame:
+    if STORE is not None:
+        return STORE.get("tracker_df", pd.DataFrame(columns=COLUMNS)).copy()
     if TRACKER_PATH.exists():
         return pd.read_csv(TRACKER_PATH, dtype=str).reindex(columns=COLUMNS).fillna("")
     return pd.DataFrame(columns=COLUMNS)
 
 
 def save(df: pd.DataFrame) -> None:
+    if STORE is not None:
+        STORE["tracker_df"] = df.reindex(columns=COLUMNS).fillna("").reset_index(drop=True)
+        return
     TRACKER_PATH.parent.mkdir(parents=True, exist_ok=True)
     df.reindex(columns=COLUMNS).to_csv(TRACKER_PATH, index=False)
 

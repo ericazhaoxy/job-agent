@@ -21,6 +21,16 @@ from job_agent.llm import MODEL  # noqa: E402
 from job_agent.runner import run_agent  # noqa: E402
 from job_agent.tools import download_text  # noqa: E402
 
+# On a public deployment, keep each visitor's data private to their session.
+PUBLIC = os.getenv("PUBLIC_DEMO", "").lower() == "true"
+try:
+    PUBLIC = PUBLIC or str(st.secrets.get("PUBLIC_DEMO", "")).lower() == "true"
+except Exception:
+    pass
+if PUBLIC:
+    vault.STORE = st.session_state
+    tracker.STORE = st.session_state
+
 st.set_page_config(page_title="Job Agent", page_icon="🧭", layout="wide")
 st.title("🧭 Job Agent")
 st.caption(f"Your whole career, tailored to every job in minutes · Gemini ({MODEL}) + Google ADK · "
@@ -58,6 +68,10 @@ with vault_tab:
     data = vault.load()
     st.write("Gather everything once: long resume, project write-ups, GitHub, portfolio. "
              "The agent organizes it into one library it can pick from for every job.")
+    if PUBLIC:
+        st.info("Public demo: your data stays in this browser session only and disappears when you close it.")
+    if st.button("Just Trying It? Load A Sample Profile"):
+        data = vault.load_sample()
 
     c1, c2 = st.columns(2)
     with c1:
@@ -113,7 +127,7 @@ with vault_tab:
                     st.markdown(f"- {fact}")
                 st.caption("Sources: " + "; ".join(it["sources"]))
         if st.button("Start Over (Delete Vault)"):
-            vault.VAULT_PATH.unlink(missing_ok=True)
+            vault.delete()
             st.rerun()
 
 # ------------------------------------------------------------------ Tailor
@@ -122,7 +136,9 @@ with tailor_tab:
     if not data:
         st.info("Build your Career Vault first (tab ①).")
     else:
-        job_input = st.text_area("Paste a job link or the full job description", height=200)
+        if st.button("Use A Sample Job Posting"):
+            st.session_state["job_input"] = (vault.SAMPLE_PATH.parent / "sample_job.txt").read_text()
+        job_input = st.text_area("Paste a job link or the full job description", height=200, key="job_input")
         c1, c2 = st.columns(2)
         max_items = c1.slider("Projects/experiences that fit on the page", 2, 6, 4)
         bullets_per_item = c2.slider("Bullets per item", 2, 4, 3)
@@ -139,7 +155,8 @@ with tailor_tab:
                     status.update(label="Something went wrong (details below)", state="error")
                     st.session_state["error"] = exc
                     import traceback
-                    (vault.VAULT_PATH.parent / "last_error.txt").write_text(traceback.format_exc())
+                    if not PUBLIC:
+                        (vault.VAULT_PATH.parent / "last_error.txt").write_text(traceback.format_exc())
             if st.session_state.get("error"):
                 st.exception(st.session_state.pop("error"))
 

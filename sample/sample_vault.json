@@ -1,0 +1,151 @@
+{
+  "vault": {
+    "name": "Alex Rivera (Demo)",
+    "headline": "Product Data Scientist",
+    "contact": "alex.rivera@example.com | github.com/example-alex",
+    "items": [
+      {
+        "id": "shoplane",
+        "kind": "experience",
+        "title": "Product Analyst",
+        "organization": "ShopLane",
+        "dates": "2023-2025",
+        "summary": "Product analytics at an e-commerce startup: experiments, metrics and dashboards.",
+        "skills": [
+          "A/B testing",
+          "SQL",
+          "dbt",
+          "BigQuery",
+          "metric design"
+        ],
+        "facts": [
+          "Designed and analyzed 20+ A/B tests on checkout and search, including a free-shipping banner test that raised conversion by 3.1%",
+          "Built SQL and dbt models in BigQuery for weekly retention and funnel dashboards used by 4 product teams",
+          "Defined the North Star metric (weekly purchasing customers) with PMs and set up guardrail metrics for refunds and latency"
+        ],
+        "links": [],
+        "sources": [
+          "File: sample_resume.txt"
+        ]
+      },
+      {
+        "id": "citybike",
+        "kind": "experience",
+        "title": "Data Science Intern",
+        "organization": "CityBike",
+        "dates": "Summer 2022",
+        "summary": "Demand forecasting for a bike-share operator.",
+        "skills": [
+          "Python",
+          "gradient boosting",
+          "forecasting"
+        ],
+        "facts": [
+          "Forecasted station demand with gradient boosting in Python, reducing empty-station hours by 12% in a pilot",
+          "Presented rebalancing recommendations to operations leadership"
+        ],
+        "links": [],
+        "sources": [
+          "File: sample_resume.txt"
+        ]
+      },
+      {
+        "id": "churn-uplift",
+        "kind": "project",
+        "title": "Churn Uplift Model",
+        "organization": "",
+        "dates": "",
+        "summary": "Uplift modeling to target retention offers.",
+        "skills": [
+          "causal inference",
+          "uplift modeling",
+          "Python"
+        ],
+        "facts": [
+          "Trained a T-learner uplift model on a public telecom dataset to target retention offers; Qini coefficient 0.21 vs 0.08 for a response model"
+        ],
+        "links": [],
+        "sources": [
+          "File: sample_resume.txt"
+        ]
+      },
+      {
+        "id": "podcast-recommender",
+        "kind": "project",
+        "title": "Podcast Recommender",
+        "organization": "",
+        "dates": "",
+        "summary": "Two-tower recommender system.",
+        "skills": [
+          "PyTorch",
+          "recommender systems"
+        ],
+        "facts": [
+          "Built a two-tower recommender in PyTorch on 1.2M listening events; recall@20 of 0.34"
+        ],
+        "links": [],
+        "sources": [
+          "File: sample_resume.txt"
+        ]
+      },
+      {
+        "id": "survey-explorer",
+        "kind": "project",
+        "title": "Survey Text Explorer",
+        "organization": "",
+        "dates": "",
+        "summary": "NLP clustering app for PMs.",
+        "skills": [
+          "NLP",
+          "embeddings",
+          "Streamlit"
+        ],
+        "facts": [
+          "Clustered 8,000 open-ended survey answers with sentence embeddings and built a Streamlit app for PMs"
+        ],
+        "links": [],
+        "sources": [
+          "File: sample_resume.txt"
+        ]
+      },
+      {
+        "id": "ms-stats",
+        "kind": "education",
+        "title": "M.S. Statistics",
+        "organization": "State University",
+        "dates": "2023",
+        "summary": "Graduate degree.",
+        "skills": [
+          "statistics"
+        ],
+        "facts": [],
+        "links": [],
+        "sources": [
+          "File: sample_resume.txt"
+        ]
+      },
+      {
+        "id": "ba-econ",
+        "kind": "education",
+        "title": "B.A. Economics",
+        "organization": "State University",
+        "dates": "2021",
+        "summary": "Undergraduate degree.",
+        "skills": [
+          "economics"
+        ],
+        "facts": [],
+        "links": [],
+        "sources": [
+          "File: sample_resume.txt"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "File: sample_resume.txt",
+      "text": "ALEX RIVERA (fictional demo profile)\nalex.rivera@example.com | github.com/example-alex | Bay Area, CA\n\nEXPERIENCE\nProduct Analyst, ShopLane (e-commerce startup), 2023-2025\n- Designed and analyzed 20+ A/B tests on checkout and search, including a free-shipping banner test that raised conversion by 3.1%\n- Built SQL and dbt models in BigQuery for weekly retention and funnel dashboards used by 4 product teams\n- Defined the North Star metric (weekly purchasing customers) with PMs and set up guardrail metrics for refunds and latency\n\nData Science Intern, CityBike (bike-share), Summer 2022\n- Forecasted station demand with gradient boosting in Python, reducing empty-station hours by 12% in a pilot\n- Presented rebalancing recommendations to operations leadership\n\nPROJECTS\nChurn Uplift Model (personal project)\n- Trained a T-learner uplift model on a public telecom dataset to target retention offers; Qini coefficient 0.21 vs 0.08 for a response model\nPodcast Recommender (course project)\n- Built a two-tower recommender in PyTorch on 1.2M listening events; recall@20 of 0.34\nSurvey Text Explorer (hackathon)\n- Clustered 8,000 open-ended survey answers with sentence embeddings and built a Streamlit app for PMs\n\nEDUCATION\nM.S. Statistics, State University, 2023\nB.A. Economics, State University, 2021\n\nSKILLS\nPython, SQL, R, BigQuery, dbt, Looker, PyTorch, scikit-learn, experimentation, causal inference\n"
+    }
+  ]
+}
