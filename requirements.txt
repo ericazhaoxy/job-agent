@@ -1,0 +1,10 @@
+google-adk>=2.16
+google-genai>=3.9
+streamlit>=1.40
+requests
+beautifulsoup4
+pypdf
+python-dotenv
+pandas
+pytest
+python-docx
