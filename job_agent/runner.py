@@ -44,8 +44,12 @@ async def _run(vault_data: dict, job_input: str, settings: dict, on_step: Callab
 def run_agent(vault_data: dict, job_input: str, settings: dict | None = None,
               on_step: Callable[[str], None] = print) -> dict:
     """Run the agent, moving to the next Gemini model if one is busy or out of quota."""
+    import time
     last_error = None
-    for model in MODELS:
+    for model in MODELS + MODELS:  # second round after a pause, for temporary overloads
+        if last_error is not None and model == MODELS[0]:
+            on_step("All models busy, waiting 20 seconds before trying again…")
+            time.sleep(20)
         root_agent.model = model
         on_step(f"Thinking with {model}")
         try:

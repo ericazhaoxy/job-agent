@@ -11,7 +11,6 @@ Nothing in this file calls an AI model. The model *proposes*; this code
 from __future__ import annotations
 
 import re
-from difflib import SequenceMatcher
 
 # How much each requirement counts toward the score.
 IMPORTANCE_WEIGHT = {"must_have": 2.0, "nice_to_have": 1.0}
@@ -28,29 +27,59 @@ def _normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def quote_in_resume(quote: str | None, resume: str, threshold: float = 0.85) -> bool:
-    """True if `quote` appears in `resume` (exactly, or as a near-exact match).
+def _alnum(text: str) -> str:
+    """Lowercase letters and digits only, single-spaced; ignores punctuation and line breaks."""
+    return re.sub(r"[^a-z0-9]+", " ", _normalize(text)).strip()
 
-    Near-exact matching tolerates small differences such as punctuation or a
-    PDF line break, but not paraphrasing.
+
+_SPLIT = re.compile(r"[;()\[\]|\u2022\u2013\u2014:]|\s@\s|\s-\s")
+
+
+def _fragment_score(fragment: str, corpus_alnum: str, vocab: set[str], bigrams: set[tuple]) -> float:
+    """Share of the fragment backed by the materials: 1.0 if it appears verbatim,
+    otherwise the share of its adjacent word pairs that appear in the materials."""
+    words = fragment.split()
+    if not words:
+        return 1.0
+    if len(words) == 1:
+        return 1.0 if words[0] in vocab else 0.0
+    if f" {fragment} " in f" {corpus_alnum} ":
+        return 1.0
+    pairs = list(zip(words, words[1:]))
+    return sum(p in bigrams for p in pairs) / len(pairs)
+
+
+def quote_in_resume(quote: str | None, resume: str, threshold: float = 0.75) -> bool:
+    """True if `quote` is backed by `resume` (the user's materials).
+
+    Accepted when the quote appears verbatim (ignoring punctuation and line
+    breaks), or when it is stitched together from passages that each appear
+    verbatim, covering at least `threshold` of its text. Paraphrased or
+    invented text fails.
     """
     if not quote or not quote.strip():
         return False
-    q, r = _normalize(quote), _normalize(resume)
+    q, r = _alnum(quote), _alnum(resume)
     if len(q) < 8:  # too short to count as evidence
         return False
-    if q in r:
+    if f" {q} " in f" {r} ":
         return True
-    # Slide a window of the quote's length across the resume and keep the best match.
-    window = len(q)
-    step = max(1, window // 4)
-    best = 0.0
-    for start in range(0, max(1, len(r) - window + 1), step):
-        ratio = SequenceMatcher(None, q, r[start : start + window]).ratio()
-        best = max(best, ratio)
-        if best >= threshold:
-            return True
-    return False
+    corpus_words = r.split()
+    vocab = set(corpus_words)
+    bigrams = set(zip(corpus_words, corpus_words[1:]))
+    covered = 0
+    total = 0
+    for raw in _SPLIT.split(_normalize(quote)):
+        parts = [raw]
+        if raw.count(",") >= 2:  # a list like "Python, SQL, R": check each item
+            parts = raw.split(",")
+        for part in parts:
+            frag = _alnum(part)
+            if not frag:
+                continue
+            total += len(frag)
+            covered += len(frag) * _fragment_score(frag, r, vocab, bigrams)
+    return total > 0 and covered / total >= threshold
 
 
 def verify_requirements(requirements: list[dict], resume: str) -> list[dict]:
@@ -59,6 +88,7 @@ def verify_requirements(requirements: list[dict], resume: str) -> list[dict]:
     for req in requirements:
         req = dict(req)
         level = req.get("match_level", "none")
+        req["claimed_level"] = req.get("claimed_level", level)
         if level != "none" and not quote_in_resume(req.get("evidence_quote"), resume):
             req["match_level"] = "none"
             req["verification_note"] = "Evidence not found in your materials; downgraded to none."

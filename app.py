@@ -1,5 +1,6 @@
 """Web app: run with  streamlit run app.py"""
 
+import json
 import os
 
 import pandas as pd
@@ -27,6 +28,7 @@ try:
     PUBLIC = PUBLIC or str(st.secrets.get("PUBLIC_DEMO", "")).lower() == "true"
 except Exception:
     pass
+LAST_RESULT = vault.VAULT_PATH.parent / "last_result.json"
 if PUBLIC:
     vault.STORE = st.session_state
     tracker.STORE = st.session_state
@@ -151,6 +153,8 @@ with tailor_tab:
                         {"max_items": max_items, "bullets_per_item": bullets_per_item},
                         on_step=lambda s: st.write("✓ " + s))
                     status.update(label="Done", state="complete")
+                    if not PUBLIC:  # keep the latest result across restarts
+                        LAST_RESULT.write_text(json.dumps(st.session_state["result"], default=str))
                 except Exception as exc:
                     status.update(label="Something went wrong (details below)", state="error")
                     st.session_state["error"] = exc
@@ -160,6 +164,8 @@ with tailor_tab:
             if st.session_state.get("error"):
                 st.exception(st.session_state.pop("error"))
 
+        if "result" not in st.session_state and not PUBLIC and LAST_RESULT.exists():
+            st.session_state["result"] = json.loads(LAST_RESULT.read_text())
         result = st.session_state.get("result")
         if result:
             job, fit = result.get("job", {}), result.get("fit", {})
@@ -202,7 +208,7 @@ with tailor_tab:
                 chosen = []
                 for j, b in enumerate(s["bullets"]):
                     label = b["tailored"] if b["grounded"] else f"⚠️ {b['tailored']}"
-                    if st.checkbox(label, value=b["grounded"], key=f"b_{rank}_{j}"):
+                    if st.checkbox(label, value=b["grounded"], key=f"b_{rank}_{j}_{abs(hash(b['tailored']))}"):
                         chosen.append(b["tailored"])
                     st.caption(f"Based on: “{b['source_quote']}”"
                                + (f" · Issues: {'; '.join(b['issues'])}" if b["issues"] else ""))
