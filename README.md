@@ -1,5 +1,11 @@
 # Job Agent
 
+![Job Agent](docs/Job_Agent_Cover.png)
+
+**[Live Demo](https://job-agent-erica.streamlit.app)** · **[Demo Video](https://youtu.be/uA4HpIl--7I)** · **[Pitch Deck (PDF)](docs/Job_Agent_Pitch_Deck.pdf)**
+
+Built by Xueyang (Erica) Zhao for AGENT STACK 48 (lablab.build), Human+Tech Week track.
+
 Your whole career, tailored to every job in minutes. Built with **Gemini** and **Google's Agent
 Development Kit (ADK)**.
 
@@ -16,8 +22,6 @@ Job Agent fixes that:
    showed and how you framed them. One click marks it applied; funnel metrics update automatically.
 
 **You approve everything.** Nothing is saved without your approval, and nothing is ever submitted for you.
-
-> Built for AGENT STACK 48 (lablab.build), Human+Tech Week track.
 
 ## Why It Is Different: The Agent Proposes, Code Verifies, You Decide
 
@@ -53,6 +57,12 @@ that does not use AI at all:
 | `job_agent/export.py` | Word and Markdown resume drafts |
 | `job_agent/tracker.py` | Application tracker and funnel metrics |
 | `app.py` | Streamlit web app |
+
+## Try The Live Demo
+
+Open the [live demo](https://job-agent-erica.streamlit.app), click **Just Trying It? Load A Sample Profile** in tab ①,
+then **Use A Sample Job Posting** in tab ② and **Run Agent**. Each visitor's data stays in their own browser session.
+The demo runs on the Gemini free tier; if models are busy, wait a minute and retry.
 
 ## Run It Locally
 
